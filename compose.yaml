@@ -1,0 +1,47 @@
+# Orquestracao local via Docker Compose / Kiri contendo PostgreSQL 17 e a aplicacao Tomcat 11 + Java 25
+services:
+  # Servico de banco de dados PostgreSQL 17 inicializado automaticamente com a tabela cliente
+  db:
+    image: postgres:17-alpine
+    # Usa a rede bridge padrao (evita erro dns bind os error 22 em redes bridge customizadas no Kiri/WSL 2)
+    network_mode: bridge
+    ports:
+      # Expoe a porta 8080 da aplicacao em IPv4 explicito (compartilhada via network_mode: service:db)
+      - "127.0.0.1:8080:8080"
+    environment:
+      POSTGRES_DB: relatorios
+      POSTGRES_USER: relatorios
+      POSTGRES_PASSWORD: relatorios
+    volumes:
+      # Monta o script SQL de criacao da tabela e massa inicial de 225 clientes em modo somente leitura
+      - ./docker/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    # Verifica periodicamente se o PostgreSQL esta pronto para aceitar conexoes
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U relatorios -d relatorios"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  # Servico da aplicacao web Jakarta Faces + PrimeFaces + JasperReports no Tomcat 11
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    # Compartilha o namespace de rede do servico db (padrao Pod), comunicando via 127.0.0.1 sem rede customizada
+    network_mode: "service:db"
+    environment:
+      # Injeta as credenciais e URL JDBC via variaveis de ambiente (lidas por DatabaseConnectionFactory)
+      DB_URL: jdbc:postgresql://127.0.0.1:5432/relatorios
+      DB_USER: relatorios
+      DB_PASSWORD: relatorios
+    # Aguarda o banco estar saudavel (healthy) antes de iniciar o Tomcat
+    depends_on:
+      db:
+        condition: service_healthy
+    # Verifica HTTP 200 na pagina inicial JSF usando bash /dev/tcp (imagem tomcat:11-jre25 nao inclui curl)
+    healthcheck:
+      test: ["CMD", "bash", "-c", "exec 3<>/dev/tcp/127.0.0.1/8080 && printf 'GET /jsfPrimefaces-relatorios/index.jsf HTTP/1.1\\r\\nHost: localhost\\r\\nConnection: close\\r\\n\\r\\n' >&3 && head -n 1 <&3 | grep -q '200'"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 15s

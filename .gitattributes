@@ -1,17 +1,8 @@
-# Auto detect text files and perform LF normalization
+# Normalizacao automatica de quebras de linha no Git
 * text=auto
 
-# Custom for Visual Studio
-*.cs     diff=csharp
+# Garante que scripts shell Linux mantenham quebras de linha LF
+*.sh text eol=lf
 
-# Standard to msysgit
-*.doc	 diff=astextplain
-*.DOC	 diff=astextplain
-*.docx diff=astextplain
-*.DOCX diff=astextplain
-*.dot  diff=astextplain
-*.DOT  diff=astextplain
-*.pdf  diff=astextplain
-*.PDF	 diff=astextplain
-*.rtf	 diff=astextplain
-*.RTF	 diff=astextplain
+# Garante compatibilidade de scripts PowerShell no Windows
+*.ps1 text eol=crlf

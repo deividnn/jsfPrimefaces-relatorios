@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Template JasperReports 7 em modo Paisagem (A4 Landscape) para listagem completa da tabela cliente -->
+<jasperReport name="clientes"
+              language="java"
+              orientation="Landscape"
+              pageWidth="842"
+              pageHeight="595"
+              columnWidth="802"
+              leftMargin="20"
+              rightMargin="20"
+              topMargin="20"
+              bottomMargin="20"
+              uuid="ba821c3f-bb48-42a8-90ce-f44ae02c178b">
+    <!-- Consulta SQL buscando id, nome, email e endereco completo ordenados por id -->
+    <query language="sql"><![CDATA[select id, nome, email, endereco from cliente order by id]]></query>
+
+    <!-- Campos mapeados das colunas retornadas pela consulta SQL -->
+    <field name="id" class="java.lang.Long"/>
+    <field name="nome" class="java.lang.String"/>
+    <field name="email" class="java.lang.String"/>
+    <field name="endereco" class="java.lang.String"/>
+
+    <!-- Banda de fundo padrao -->
+    <background splitType="Stretch"/>
+
+    <!-- Cabecalho exibido no topo de cada pagina com o titulo do relatorio -->
+    <pageHeader height="38" splitType="Stretch">
+        <element kind="staticText"
+                 uuid="1a27c09c-b3ba-4d7b-acb1-5af2da04f3d0"
+                 x="0" y="0" width="802" height="32"
+                 fontSize="18.0" bold="true" hTextAlign="Center" vTextAlign="Middle">
+            <text><![CDATA[Lista de Clientes]]></text>
+        </element>
+    </pageHeader>
+
+    <!-- Cabecalho das colunas com fundo destacado para melhor leitura -->
+    <columnHeader height="24" splitType="Stretch">
+        <element kind="staticText"
+                 uuid="35ddaac0-d783-4385-808f-de66e666a692"
+                 mode="Opaque" backcolor="#E8EEF5"
+                 x="0" y="0" width="45" height="22"
+                 fontSize="10.0" bold="true" vTextAlign="Middle">
+            <text><![CDATA[ ID]]></text>
+        </element>
+        <element kind="staticText"
+                 uuid="5e71265c-6ece-4f91-a750-6d24110ac038"
+                 mode="Opaque" backcolor="#E8EEF5"
+                 x="45" y="0" width="165" height="22"
+                 fontSize="10.0" bold="true" vTextAlign="Middle">
+            <text><![CDATA[Nome]]></text>
+        </element>
+        <element kind="staticText"
+                 uuid="7c9e6679-7425-40de-944b-e07fc1f90ae7"
+                 mode="Opaque" backcolor="#E8EEF5"
+                 x="210" y="0" width="225" height="22"
+                 fontSize="10.0" bold="true" vTextAlign="Middle">
+            <text><![CDATA[E-mail]]></text>
+        </element>
+        <element kind="staticText"
+                 uuid="9b2d8d3e-3d5b-4a89-b6c1-2f1e0a4c7d8e"
+                 mode="Opaque" backcolor="#E8EEF5"
+                 x="435" y="0" width="367" height="22"
+                 fontSize="10.0" bold="true" vTextAlign="Middle">
+            <text><![CDATA[Endereco Completo]]></text>
+        </element>
+    </columnHeader>
+
+    <!-- Banda de detalhe repetida para cada registro de cliente com ajuste automatico de altura -->
+    <detail>
+        <band height="20" splitType="Stretch">
+            <element kind="textField"
+                     uuid="9d515235-1d7d-4187-9c46-2b4edb2e756d"
+                     x="0" y="2" width="45" height="16" fontSize="9.0">
+                <expression><![CDATA[$F{id}]]></expression>
+            </element>
+            <element kind="textField"
+                     uuid="14420676-c569-4993-ac73-077fd8e80371"
+                     x="45" y="2" width="165" height="16" fontSize="9.0"
+                     textAdjust="StretchHeight" blankWhenNull="true">
+                <expression><![CDATA[$F{nome}]]></expression>
+            </element>
+            <element kind="textField"
+                     uuid="3f8a1c92-6e44-4b21-9d0f-5a8b7c6d4e3f"
+                     x="210" y="2" width="225" height="16" fontSize="9.0"
+                     textAdjust="StretchHeight" blankWhenNull="true">
+                <expression><![CDATA[$F{email}]]></expression>
+            </element>
+            <element kind="textField"
+                     uuid="6d4e2f1a-8b9c-4e5f-a1b2-c3d4e5f60718"
+                     x="435" y="2" width="367" height="16" fontSize="9.0"
+                     textAdjust="StretchHeight" blankWhenNull="true">
+                <expression><![CDATA[$F{endereco}]]></expression>
+            </element>
+        </band>
+    </detail>
+
+    <!-- Rodape exibindo numeracao de paginas e data/hora de emissao -->
+    <pageFooter height="22" splitType="Stretch">
+        <element kind="textField"
+                 uuid="ca28ce84-4493-415a-96cf-b1f1881a823f"
+                 x="0" y="2" width="90" height="18" fontSize="9.0" hTextAlign="Right">
+            <expression><![CDATA["Pagina " + $V{PAGE_NUMBER} + " de"]]></expression>
+        </element>
+        <element kind="textField"
+                 uuid="8ed038dc-e18a-48a4-8a4d-3b9d99e50426"
+                 x="90" y="2" width="45" height="18" fontSize="9.0" evaluationTime="Report">
+            <expression><![CDATA[" " + $V{PAGE_NUMBER}]]></expression>
+        </element>
+        <element kind="textField"
+                 uuid="9f58455e-4c33-4eab-a690-c3704fbc6f6c"
+                 x="560" y="2" width="242" height="18" fontSize="9.0" hTextAlign="Right"
+                 pattern="dd/MM/yyyy HH:mm:ss">
+            <expression><![CDATA[new java.util.Date()]]></expression>
+        </element>
+    </pageFooter>
+</jasperReport>

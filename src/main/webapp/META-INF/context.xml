@@ -1,2 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<Context antiJARLocking="true" path="/jsfPrimefaces-relatorios"/>
+<!-- Configuracao de contexto do Apache Tomcat 11 definindo o context path e o recurso JNDI BeanManager do Weld CDI -->
+<Context path="/jsfPrimefaces-relatorios">
+    <!-- Expoe o BeanManager do Weld via JNDI para integracao do Jakarta Faces 4.1 com CDI 4.1 no Tomcat -->
+    <Resource name="BeanManager"
+              auth="Container"
+              type="jakarta.enterprise.inject.spi.BeanManager"
+              factory="org.jboss.weld.resources.ManagerObjectFactory"/>
+</Context>
